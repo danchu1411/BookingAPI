@@ -18,6 +18,23 @@ namespace ApiServer.Controllers
         }
 
         /// <summary>
+        /// Get all patients
+        /// </summary>
+        [HttpGet]
+        public async Task<ActionResult<List<PatientProfile>>> GetAllPatients()
+        {
+            try
+            {
+                var patients = await _patientService.GetAllAsync();
+                return Ok(patients);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Internal server error", error = ex.Message });
+            }
+        }
+
+        /// <summary>
         /// Get patient profile by ID
         /// </summary>
         [HttpGet("{id}")]

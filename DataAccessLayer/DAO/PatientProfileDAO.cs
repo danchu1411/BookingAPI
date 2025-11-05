@@ -13,6 +13,9 @@ namespace DataAccessLayer.DAO
         private readonly AppointmentBookingDbContext _db;
         public PatientProfileDAO(AppointmentBookingDbContext db) => _db = db;
 
+        public Task<List<PatientProfile>> GetAllAsync() =>
+            _db.PatientProfiles.Include(p => p.User).ToListAsync();
+
         public Task<PatientProfile?> GetAsync(int patientId) =>
             _db.PatientProfiles.Include(p => p.User).FirstOrDefaultAsync(p => p.PatientId == patientId);
 

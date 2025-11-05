@@ -170,7 +170,7 @@ namespace DataAccessLayer
 
             // Users
             mb.Entity<User>().HasData(
-                new User { UserId = 1, FullName = "Admin Hệ Thống", Email = "", Password = "@1", Role = UserRole.Admin, IsActive = true, CreatedAt = seedNowUtc },
+                new User { UserId = 1, FullName = "Admin Hệ Thống", Email = "admin@demo.local", Password = "@1", Role = UserRole.Admin, IsActive = true, CreatedAt = seedNowUtc },
                 new User { UserId = 2, FullName = "BS. Nguyễn Văn A", Email = "dr.nguyen@demo.local", Password = "@1", Role = UserRole.Doctor, IsActive = true, CreatedAt = seedNowUtc },
                 new User { UserId = 3, FullName = "BS. Trần Thị B", Email = "dr.tran@demo.local", Password = "@1", Role = UserRole.Doctor, IsActive = true, CreatedAt = seedNowUtc },
                 new User { UserId = 4, FullName = "Bệnh nhân C", Email = "patient.c@demo.local", Password = "@1", Role = UserRole.Patient, IsActive = true, CreatedAt = seedNowUtc },

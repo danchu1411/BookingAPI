@@ -18,6 +18,8 @@ namespace Services.Impls
             _patients = patients;
         }
 
+        public Task<List<PatientProfile>> GetAllAsync() => _patients.GetAllAsync();
+
         public Task<PatientProfile?> GetAsync(int patientId) => _patients.GetAsync(patientId);
 
         public async Task<PatientProfile> CreateAsync(PatientProfile profile)

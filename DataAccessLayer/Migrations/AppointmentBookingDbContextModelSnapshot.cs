@@ -451,7 +451,7 @@ namespace DataAccessLayer.Migrations
                         {
                             UserId = 1,
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Email = "",
+                            Email = "admin@demo.local",
                             FullName = "Admin Hệ Thống",
                             IsActive = true,
                             Password = "@1",

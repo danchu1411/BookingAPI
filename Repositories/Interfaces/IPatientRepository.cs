@@ -9,6 +9,7 @@ namespace Repositories.Interfaces
 {
     public interface IPatientRepository
     {
+        Task<List<PatientProfile>> GetAllAsync();
         Task<PatientProfile?> GetAsync(int patientId);
         Task<PatientProfile> CreateAsync(PatientProfile profile);
         Task<bool> UpdateAsync(PatientProfile profile);
