@@ -246,7 +246,7 @@ namespace DataAccessLayer.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             DoctorId = 2,
                             EndTime = new TimeOnly(9, 30, 0),
-                            SlotDate = new DateOnly(2025, 1, 2),
+                            SlotDate = new DateOnly(2025, 11, 5),
                             StartTime = new TimeOnly(9, 0, 0),
                             Status = 1
                         },
@@ -257,7 +257,7 @@ namespace DataAccessLayer.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             DoctorId = 2,
                             EndTime = new TimeOnly(10, 30, 0),
-                            SlotDate = new DateOnly(2025, 1, 2),
+                            SlotDate = new DateOnly(2025, 11, 5),
                             StartTime = new TimeOnly(10, 0, 0),
                             Status = 3
                         },
@@ -268,7 +268,7 @@ namespace DataAccessLayer.Migrations
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             DoctorId = 3,
                             EndTime = new TimeOnly(14, 30, 0),
-                            SlotDate = new DateOnly(2025, 1, 3),
+                            SlotDate = new DateOnly(2025, 11, 6),
                             StartTime = new TimeOnly(14, 0, 0),
                             Status = 1
                         });
@@ -451,7 +451,7 @@ namespace DataAccessLayer.Migrations
                         {
                             UserId = 1,
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Email = "admin@demo.local",
+                            Email = "",
                             FullName = "Admin Hệ Thống",
                             IsActive = true,
                             Password = "@1",
