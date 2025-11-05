@@ -1,0 +1,144 @@
+### OData Test Queries for BookingAPI
+
+### Base URL
+@baseUrl = https://localhost:7218
+
+### 1. Get all users using OData
+GET {{baseUrl}}/odata/Users
+Accept: application/json
+
+### 2. Get users with filtering (only active users)
+GET {{baseUrl}}/odata/Users?$filter=IsActive eq true
+Accept: application/json
+
+### 3. Get users with role filtering (only patients)
+GET {{baseUrl}}/odata/Users?$filter=Role eq 3
+Accept: application/json
+
+### 4. Get users with ordering (by created date descending)
+GET {{baseUrl}}/odata/Users?$orderby=CreatedAt desc
+Accept: application/json
+
+### 5. Get users with paging (top 5)
+GET {{baseUrl}}/odata/Users?$top=5
+Accept: application/json
+
+### 6. Get users with specific fields only
+GET {{baseUrl}}/odata/Users?$select=UserId,FullName,Email,Role
+Accept: application/json
+
+### 7. Get users with expanded related entities
+GET {{baseUrl}}/odata/Users?$expand=DoctorProfile,PatientProfile
+Accept: application/json
+
+### 8. Get users with complex filtering (email contains 'demo')
+GET {{baseUrl}}/odata/Users?$filter=contains(Email,'demo')
+Accept: application/json
+
+### 9. Get a specific user by ID
+GET {{baseUrl}}/odata/Users(1)
+Accept: application/json
+
+### 10. Get all appointments using OData
+GET {{baseUrl}}/odata/Appointments
+Accept: application/json
+
+### 11. Get appointments with filtering (only confirmed appointments)
+GET {{baseUrl}}/odata/Appointments?$filter=Status eq 2
+Accept: application/json
+
+### 12. Get appointments with date range filtering
+GET {{baseUrl}}/odata/Appointments?$filter=CreatedAt ge 2025-01-01T00:00:00Z and CreatedAt le 2025-12-31T23:59:59Z
+Accept: application/json
+
+### 13. Get appointments with expanded related entities
+GET {{baseUrl}}/odata/Appointments?$expand=Patient,Doctor,Slot
+Accept: application/json
+
+### 14. Get appointments by patient ID
+GET {{baseUrl}}/odata/Appointments?$filter=PatientId eq 4
+Accept: application/json
+
+### 15. Get appointments by doctor ID
+GET {{baseUrl}}/odata/Appointments?$filter=DoctorId eq 2
+Accept: application/json
+
+### 16. Get all doctor profiles using OData
+GET {{baseUrl}}/odata/DoctorProfiles
+Accept: application/json
+
+### 17. Get doctor profiles with filtering (only accepting patients)
+GET {{baseUrl}}/odata/DoctorProfiles?$filter=IsAccepting eq true
+Accept: application/json
+
+### 18. Get doctor profiles with expanded related entities
+GET {{baseUrl}}/odata/DoctorProfiles?$expand=Doctor,Clinic,DoctorSpecialties
+Accept: application/json
+
+### 19. Get all clinics using OData
+GET {{baseUrl}}/odata/Clinics
+Accept: application/json
+
+### 20. Get active clinics only
+GET {{baseUrl}}/odata/Clinics?$filter=IsActive eq true
+Accept: application/json
+
+### 21. Get all specialties using OData
+GET {{baseUrl}}/odata/Specialties
+Accept: application/json
+
+### 22. Get all reviews using OData
+GET {{baseUrl}}/odata/Reviews
+Accept: application/json
+
+### 23. Get reviews with filtering (rating >= 4)
+GET {{baseUrl}}/odata/Reviews?$filter=Rating ge 4
+Accept: application/json
+
+### 24. Get reviews with expanded related entities
+GET {{baseUrl}}/odata/Reviews?$expand=Doctor,Patient,Appointment
+Accept: application/json
+
+### 25. Complex query: Get active users with doctor profiles expanded, ordered by name, top 10
+GET {{baseUrl}}/odata/Users?$filter=IsActive eq true&$expand=DoctorProfile&$orderby=FullName asc&$top=10
+Accept: application/json
+
+### 26. Complex query: Get confirmed appointments with all related data, ordered by date, top 5
+GET {{baseUrl}}/odata/Appointments?$filter=Status eq 2&$expand=Patient,Doctor,Slot&$orderby=CreatedAt desc&$top=5
+Accept: application/json
+
+### 27. Count query: Get count of users
+GET {{baseUrl}}/odata/Users/$count
+Accept: application/json
+
+### 28. Count query with filtering: Get count of active users
+GET {{baseUrl}}/odata/Users/$count?$filter=IsActive eq true
+Accept: application/json
+
+### 29. Count query: Get count of appointments
+GET {{baseUrl}}/odata/Appointments/$count
+Accept: application/json
+
+### 30. Count query with filtering: Get count of confirmed appointments
+GET {{baseUrl}}/odata/Appointments/$count?$filter=Status eq 2
+Accept: application/json
+
+### 31. Get time slots using OData
+GET {{baseUrl}}/odata/DoctorTimeSlots
+Accept: application/json
+
+### 32. Get available time slots (status = 1)
+GET {{baseUrl}}/odata/DoctorTimeSlots?$filter=Status eq 1
+Accept: application/json
+
+### 33. Get time slots with expanded doctor information
+GET {{baseUrl}}/odata/DoctorTimeSlots?$expand=Doctor
+Accept: application/json
+
+### 34. Get time slots for specific doctor
+GET {{baseUrl}}/odata/DoctorTimeSlots?$filter=DoctorId eq 2
+Accept: application/json
+
+### 35. Get time slots for specific date
+GET {{baseUrl}}/odata/DoctorTimeSlots?$filter=SlotDate eq 2025-01-02
+Accept: application/json

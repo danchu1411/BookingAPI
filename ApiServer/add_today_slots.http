@@ -1,0 +1,74 @@
+### Add Time Slots for Today
+### First, let's get the current date
+@today = 2025-10-28
+@tomorrow = 2025-10-29
+
+### Add morning slots for Doctor 2 (BS. Nguyễn Văn A) - Today
+POST https://localhost:7218/api/TimeSlots
+Content-Type: application/json
+
+{
+  "doctorId": 2,
+  "slotDate": "2025-10-28",
+  "startTime": "09:00",
+  "endTime": "09:30",
+  "capacity": 1,
+  "status": 1
+}
+
+###
+POST https://localhost:7218/api/TimeSlots
+Content-Type: application/json
+
+{
+  "doctorId": 2,
+  "slotDate": "2025-10-28",
+  "startTime": "10:00",
+  "endTime": "10:30",
+  "capacity": 1,
+  "status": 1
+}
+
+###
+POST https://localhost:7218/api/TimeSlots
+Content-Type: application/json
+
+{
+  "doctorId": 2,
+  "slotDate": "2025-10-28",
+  "startTime": "11:00",
+  "endTime": "11:30",
+  "capacity": 1,
+  "status": 1
+}
+
+### Add afternoon slots for Doctor 3 (BS. Trần Thị B) - Today
+###
+POST https://localhost:7218/api/TimeSlots
+Content-Type: application/json
+
+{
+  "doctorId": 3,
+  "slotDate": "2025-10-28",
+  "startTime": "14:00",
+  "endTime": "14:30",
+  "capacity": 1,
+  "status": 1
+}
+
+###
+POST https://localhost:7218/api/TimeSlots
+Content-Type: application/json
+
+{
+  "doctorId": 3,
+  "slotDate": "2025-10-28",
+  "startTime": "15:00",
+  "endTime": "15:30",
+  "capacity": 1,
+  "status": 1
+}
+
+### Verify time slots were created
+GET https://localhost:7218/api/TimeSlots/open?date=2025-10-28
+
