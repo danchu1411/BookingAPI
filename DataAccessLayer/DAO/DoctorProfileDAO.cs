@@ -14,12 +14,13 @@ namespace DataAccessLayer.DAO
         public DoctorProfileDAO(AppointmentBookingDbContext db) => _db = db;
 
         public Task<List<DoctorProfile>> GetAllAsync() =>
-            _db.DoctorProfiles
-               .Include(d => d.User)
-               .Include(d => d.Clinic)
-               .AsNoTracking()
-               .OrderBy(d => d.User.FullName)
-               .ToListAsync();
+                _db.DoctorProfiles
+                    .Include(d => d.User)
+                    .Include(d => d.Clinic)
+                    .Include(d => d.DoctorSpecialties).ThenInclude(ds => ds.Specialty)
+                    .AsNoTracking()
+                    .OrderBy(d => d.User.FullName)
+                    .ToListAsync();
 
         public Task<DoctorProfile?> GetByIdAsync(int doctorId) =>
             _db.DoctorProfiles
@@ -30,20 +31,21 @@ namespace DataAccessLayer.DAO
                .FirstOrDefaultAsync(d => d.DoctorId == doctorId);
 
         public Task<List<DoctorProfile>> GetByClinicAsync(int clinicId) =>
-            _db.DoctorProfiles
-               .Include(d => d.User)
-               .Where(d => d.ClinicId == clinicId)
-               .AsNoTracking()
-               .ToListAsync();
+                _db.DoctorProfiles
+                    .Include(d => d.User)
+                    .Include(d => d.DoctorSpecialties).ThenInclude(ds => ds.Specialty)
+                    .Where(d => d.ClinicId == clinicId)
+                    .AsNoTracking()
+                    .ToListAsync();
 
         public Task<List<DoctorProfile>> GetBySpecialtyAsync(int specialtyId) =>
-            _db.DoctorSpecialties
-               .Where(ds => ds.SpecialtyId == specialtyId)
-               .Select(ds => ds.Doctor)
-               .Include(d => d.User)
-               .Include(d => d.Clinic)
-               .AsNoTracking()
-               .ToListAsync();
+                _db.DoctorProfiles
+                    .Where(d => d.DoctorSpecialties.Any(ds => ds.SpecialtyId == specialtyId))
+                    .Include(d => d.User)
+                    .Include(d => d.Clinic)
+                    .Include(d => d.DoctorSpecialties).ThenInclude(ds => ds.Specialty)
+                    .AsNoTracking()
+                    .ToListAsync();
 
         public async Task<DoctorProfile> CreateAsync(DoctorProfile doc)
         {
