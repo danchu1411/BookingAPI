@@ -172,6 +172,40 @@ namespace ApiServer.Controllers
         }
 
         /// <summary>
+        /// Update appointment status only (Admin/Doctor)
+        /// </summary>
+        [HttpPatch("{id}/status")]
+        public async Task<ActionResult<Appointment>> UpdateAppointmentStatus(long id, [FromBody] UpdateAppointmentStatusRequest request)
+        {
+            try
+            {
+                var appointment = await _appointmentService.GetByIdAsync(id);
+                if (appointment == null)
+                    return NotFound(new { message = "Appointment not found" });
+
+                appointment.Status = request.Status;
+
+                var success = await _appointmentService.UpdateAsync(appointment);
+                if (!success)
+                    return BadRequest(new { message = "Failed to update appointment status" });
+
+                return Ok(appointment);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Internal server error", error = ex.Message });
+            }
+        }
+
+        /// <summary>
         /// Cancel appointment
         /// </summary>
         [HttpPost("{id}/cancel")]
@@ -345,5 +379,12 @@ namespace ApiServer.Controllers
     {
         [Required]
         public int DoctorId { get; set; }
+    }
+
+    public class UpdateAppointmentStatusRequest
+    {
+        [Required]
+        [Range(0, 10, ErrorMessage = "Status must be between 0 and 10")]
+        public AppointmentStatus Status { get; set; }
     }
 }
