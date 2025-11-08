@@ -62,7 +62,7 @@ namespace ApiServer.Controllers
         }
 
         /// <summary>
-        /// Remove specialty from doctor
+        /// Remove specialty from doctor (body-based)
         /// </summary>
         [HttpDelete]
         public async Task<ActionResult> RemoveSpecialtyFromDoctor([FromBody] RemoveSpecialtyRequest request)
@@ -74,6 +74,34 @@ namespace ApiServer.Controllers
                     return NotFound(new { message = "Doctor-specialty relationship not found" });
 
                 return Ok(new { message = "Specialty removed from doctor successfully" });
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Internal server error", error = ex.Message });
+            }
+        }
+
+        /// <summary>
+        /// Remove specialty from doctor (RESTful route)
+        /// </summary>
+        [HttpDelete("{doctorId}/{specialtyId}")]
+        public async Task<ActionResult> RemoveSpecialtyFromDoctorByRoute(int doctorId, int specialtyId)
+        {
+            try
+            {
+                var success = await _doctorSpecialtyService.RemoveAsync(doctorId, specialtyId);
+                if (!success)
+                    return NotFound(new { message = "Doctor-specialty relationship not found" });
+
+                return NoContent();
             }
             catch (ArgumentException ex)
             {

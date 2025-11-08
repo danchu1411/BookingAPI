@@ -168,9 +168,29 @@ namespace ApiServer.Controllers
             {
                 var success = await _doctorService.DeleteAsync(id);
                 if (!success)
-                    return NotFound(new { message = "Doctor not found or cannot be deleted" });
+                {
+                    // Kiểm tra tại sao không xóa được
+                    var doctor = await _doctorService.GetByIdAsync(id);
+                    if (doctor == null)
+                        return NotFound(new { message = "Doctor not found" });
+
+                    return BadRequest(new
+                    {
+                        message = "Cannot delete doctor",
+                        reason = "Doctor has related data (specialties, appointments, time slots, or reviews). Please remove related data first."
+                    });
+                }
 
                 return NoContent();
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException ex)
+            {
+                return StatusCode(500, new
+                {
+                    message = "Database constraint violation",
+                    error = "Cannot delete doctor due to foreign key constraints",
+                    details = ex.InnerException?.Message
+                });
             }
             catch (Exception ex)
             {
