@@ -64,9 +64,11 @@ namespace DataAccessLayer.DAO
 
         public async Task<bool> DeleteAsync(int doctorId)
         {
-            // Không xoá nếu có slot/appointment
+            // Không xoá nếu có dữ liệu liên quan
+            if (await _db.DoctorSpecialties.AnyAsync(ds => ds.DoctorId == doctorId)) return false;
             if (await _db.DoctorTimeSlots.AnyAsync(s => s.DoctorId == doctorId)) return false;
             if (await _db.Appointments.AnyAsync(a => a.DoctorId == doctorId)) return false;
+            if (await _db.Reviews.AnyAsync(r => r.DoctorId == doctorId)) return false;
 
             var d = await _db.DoctorProfiles.FindAsync(doctorId);
             if (d is null) return false;
